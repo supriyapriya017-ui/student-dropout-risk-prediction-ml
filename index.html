@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Academic Success Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 550px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        select {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #2e59d9;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #1cc88a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Student Academic Success Prediction</h2>
+
+<form action="/predict" method="post">
+
+<!-- Marital Status -->
+<label>Marital Status</label>
+<select name="marital_status" required>
+<option value="">Select</option>
+<option value="1">1 - Single</option>
+<option value="2">2 - Married</option>
+<option value="3">3 - Widower</option>
+<option value="4">4 - Divorced</option>
+<option value="5">5 - Facto Union</option>
+<option value="6">6 - Legally Separated</option>
+</select>
+
+<!-- Application Mode -->
+<label>Application Mode</label>
+<select name="application_mode" required>
+<option value="">Select</option>
+<option value="1">1 - 1st phase - general contingent</option>
+<option value="2">2 - Ordinance No. 612/93</option>
+<option value="5">5 - 1st phase - special contingent (Azores Island)</option>
+<option value="7">7 - Holders of other higher courses</option>
+<option value="10">10 - Ordinance No. 854-B/99</option>
+<option value="15">15 - International student (bachelor)</option>
+<option value="16">16 - 1st phase - special contingent (Madeira Island)</option>
+<option value="17">17 - 2nd phase - general contingent</option>
+<option value="18">18 - 3rd phase - general contingent</option>
+<option value="26">26 - Ordinance No. 533-A/99 item b2 (Different Plan)</option>
+<option value="27">27 - Ordinance No. 533-A/99 item b3 (Other Institution)</option>
+<option value="39">39 - Over 23 years old</option>
+<option value="42">42 - Transfer</option>
+<option value="43">43 - Change of course</option>
+<option value="44">44 - Technological specialization diploma holders</option>
+<option value="51">51 - Change of institution/course</option>
+<option value="53">53 - Short cycle diploma holders</option>
+<option value="57">57 - Change of institution/course (International)</option>
+</select>
+
+<!-- Course -->
+<label>Course</label>
+<select name="course" required>
+<option value="">Select</option>
+<option value="33">33 - Biofuel Production Technologies</option>
+<option value="171">171 - Animation and Multimedia Design</option>
+<option value="8014">8014 - Social Service (evening attendance)</option>
+<option value="9003">9003 - Agronomy</option>
+<option value="9070">9070 - Communication Design</option>
+<option value="9085">9085 - Veterinary Nursing</option>
+<option value="9119">9119 - Informatics Engineering</option>
+<option value="9130">9130 - Equinculture</option>
+<option value="9147">9147 - Management</option>
+<option value="9238">9238 - Social Service</option>
+<option value="9254">9254 - Tourism</option>
+<option value="9500">9500 - Nursing</option>
+<option value="9556">9556 - Oral Hygiene</option>
+<option value="9670">9670 - Advertising and Marketing Management</option>
+<option value="9773">9773 - Journalism and Communication</option>
+<option value="9853">9853 - Basic Education</option>
+<option value="9991">9991 - Management (evening attendance)</option>
+</select>
+
+<!-- Attendance -->
+<label>Attendance</label>
+<select name="attendance" required>
+<option value="">Select</option>
+<option value="1">1 - Daytime</option>
+<option value="0">0 - Evening</option>
+</select>
+
+<!-- Previous Qualification -->
+<label>Previous Qualification</label>
+<select name="previous_qualification" required>
+<option value="">Select</option>
+<option value="1">1 - Secondary education</option>
+<option value="2">2 - Higher education - bachelor's degree</option>
+<option value="3">3 - Higher education - degree</option>
+<option value="4">4 - Higher education - master's</option>
+<option value="5">5 - Higher education - doctorate</option>
+<option value="6">6 - Frequency of higher education</option>
+<option value="9">9 - 12th year - not completed</option>
+<option value="10">10 - 11th year - not completed</option>
+<option value="12">12 - Other - 11th year</option>
+<option value="14">14 - 10th year of schooling</option>
+<option value="15">15 - 10th year - not completed</option>
+<option value="19">19 - Basic education 3rd cycle</option>
+<option value="38">38 - Basic education 2nd cycle</option>
+<option value="39">39 - Technological specialization course</option>
+<option value="40">40 - Higher education - degree (1st cycle)</option>
+<option value="42">42 - Professional higher technical course</option>
+<option value="43">43 - Higher education - master (2nd cycle)</option>
+</select>
+
+<!-- Educational Special Needs -->
+<label>Educational Special Needs</label>
+<select name="educational_special_needs" required>
+<option value="">Select</option>
+<option value="1">1 - Yes</option>
+<option value="0">0 - No</option>
+</select>
+
+<!-- Debtor -->
+<label>Debtor</label>
+<select name="debtor" required>
+<option value="">Select</option>
+<option value="1">1 - Yes</option>
+<option value="0">0 - No</option>
+</select>
+
+<!-- Tuition Fees -->
+<label>Tuition Fees Up To Date</label>
+<select name="tuition_fees" required>
+<option value="">Select</option>
+<option value="1">1 - Yes</option>
+<option value="0">0 - No</option>
+</select>
+
+<!-- Scholarship -->
+<label>Scholarship Holder</label>
+<select name="scholarship_holder" required>
+<option value="">Select</option>
+<option value="1">1 - Yes</option>
+<option value="0">0 - No</option>
+</select>
+
+<button type="submit">Predict</button>
+
+</form>
+
+{% if prediction_text %}
+<div class="result">
+{{ prediction_text }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

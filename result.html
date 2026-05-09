@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            width: 460px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .confidence {
+            margin-top: 8px;
+            font-size: 15px;
+            color: #555;
+        }
+        .message-box {
+            margin-top: 15px;
+            font-size: 15px;
+            color: #555;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #4e73df;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background-color: #2e59d9;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Prediction Result</h2>
+
+    {% if prediction == "Dropout" %}
+        <div style="font-size:40px;">⚠️</div>
+        <div style="font-size:26px; font-weight:bold; color:#e74c3c;">Student Status: Dropout</div>
+        <div class="message-box" style="background:#fff3f3; border-left:4px solid #e74c3c;">
+            This student is at <strong>high risk of dropping out.</strong><br>
+            Early intervention and counseling is strongly recommended.
+        </div>
+
+    {% elif prediction == "Enrolled" %}
+        <div style="font-size:40px;">📚</div>
+        <div style="font-size:26px; font-weight:bold; color:#f39c12;">Student Status: Enrolled</div>
+        <div class="message-box" style="background:#fffbf0; border-left:4px solid #f39c12;">
+            This student is currently <strong>still enrolled.</strong><br>
+            Keep monitoring progress to ensure successful completion.
+        </div>
+
+    {% elif prediction == "Graduate" %}
+        <div style="font-size:40px;">🎓</div>
+        <div style="font-size:26px; font-weight:bold; color:#1cc88a;">Student Status: Graduate</div>
+        <div class="message-box" style="background:#f0fff8; border-left:4px solid #1cc88a;">
+            🎉 <strong>Congratulations!</strong> This student is on track to <strong>graduate successfully.</strong><br>
+            Keep up the great work!
+        </div>
+
+    {% else %}
+        <div style="font-size:40px;">❓</div>
+        <div style="font-size:22px; font-weight:bold; color:#999;">Something went wrong</div>
+    {% endif %}
+
+    <div class="confidence">
+        Model Confidence: <strong>{{ confidence }}%</strong>
+    </div>
+
+    <!-- hidden data for chart -->
+    <div id="chartData"
+         data-dropout="{{ dropout_pct }}"
+         data-enrolled="{{ enrolled_pct }}"
+         data-graduate="{{ graduate_pct }}"
+         style="display:none;">
+    </div>
+
+    <div style="margin-top:25px;">
+        <canvas id="probChart" height="180"></canvas>
+    </div>
+
+    <script>
+        const d = document.getElementById('chartData');
+        const ctx = document.getElementById('probChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Dropout', 'Enrolled', 'Graduate'],
+                datasets: [{
+                    label: 'Probability (%)',
+                    data: [
+                        parseFloat(d.dataset.dropout),
+                        parseFloat(d.dataset.enrolled),
+                        parseFloat(d.dataset.graduate)
+                    ],
+                    backgroundColor: ['#e74c3c', '#f39c12', '#1cc88a'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { callback: v => v + '%' }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <a href="/">Go Back</a>
+</div>
+</body>
+</html>
